@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Semesta Untuk jesllyn ✨</title>
+
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1c1f5a, #05010f);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* BINTANG TERBANG */
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: .8;
+    animation: fly linear infinite;
+  }
+  @keyframes fly {
+    from { transform: translateY(100vh) translateX(0); opacity: 0; }
+    to   { transform: translateY(-10vh) translateX(40px); opacity: 1; }
+  }
+
+  /* KARTU */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 360px;
+    padding: 36px;
+    border-radius: 22px;
+    text-align: center;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 28px rgba(155,92,255,.45);
+  }
+
+  h1 {
+    margin-top: 0;
+    color: #ffd9ff;
+  }
+
+  p {
+    color: #e6dcff;
+    line-height: 1.7;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#9b5cff,#ff8fd8);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255,143,216,.35);
+  }
+
+  /* OUTPUT + ANIMASI */
+  #output {
+    margin-top: 22px;
+    min-height: 70px;
+    color: #ffeaff;
+    animation: fade .6s ease;
+  }
+  .pop {
+    animation: pop .6s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- LATAR BINTANG -->
+<div class="stars" id="stars"></div>
+
+<div class="card">
+  <h1>Untuk jesllyn 🌌</h1>
+
+  <p>
+    Di antara jutaan bintang,  
+    ada satu cahaya yang membuat semesta terasa lebih hangat ✨
+  </p>
+
+  <button onclick="reveal(1)">🌟 Pesan dari Bintang</button>
+  <button onclick="reveal(2)">🚀 Kejutan Semesta</button>
+  <button onclick="reveal(3)">💫 Harapan Hari Ini</button>
+  <button onclick="reveal(4)">🪐 Rahasia Galaksi</button>
+
+  <div id="output"></div>
+</div>
+
+<!-- SOUND EFEK LEMBUT -->
+<audio id="sound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-space-coin-win-notification-271.wav" type="audio/wav">
+</audio>
+
+<script>
+  // BUAT BINTANG TERBANG
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (5 + Math.random() * 10) + 's';
+    s.style.animationDelay = Math.random() * 5 + 's';
+    stars.appendChild(s);
+  }
+
+  const messages = {
+    1: "Jika bintang bisa bicara, mereka akan mengatakan: semoga hatimu selalu setenang langit malam ✨",
+    2: "Tak perlu menjelajah galaksi, karena keajaiban paling indah ada dalam senyummu 🚀",
+    3: "Semoga hari ini membawa cahaya kecil yang membuat langkahmu terasa ringan 💫",
+    4: "Rahasia semesta ini sederhana: kebahagiaan tumbuh saat kebaikan bertemu ketulusan 🪐"
+  };
+
+  function reveal(n) {
+    const out = document.getElementById('output');
+    out.innerText = messages[n];
+    out.classList.remove('pop');
+    void out.offsetWidth; // reset animasi
+    out.classList.add('pop');
+
+    // mainkan sound (butuh klik user → aman)
+    const sound = document.getElementById('sound');
+    sound.currentTime = 0;
+    sound.play();
+  }
+</script>
+
+</body>
+</html>
